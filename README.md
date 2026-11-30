@@ -18,7 +18,7 @@
 
 **Quantum Security, Cryptographic Engineering, and Low-Level Systems Defense.** Developing static verification tooling, kernel-level telemetry, and post-quantum cryptographic (PQC) architectures.
 
-*   **Education:** B.S. in Information Security, Moscow Polytechnic University (Expected 2027).
+*   **Education:** B.S. in Information Security (2023–2027).
 *   Co-founder & curator at [Our Dynasty Art](https://ourdynasty.art) — gallery & collection spanning five generations of family artists.
 
 ---
@@ -89,7 +89,7 @@
 
 **Квантовая безопасность, криптографическая инженерия и низкоуровневая защита систем.** Разработка инструментов статической верификации, телеметрии уровня ядра и архитектур постквантовой криптографии (PQC).
 
-*   **Образование:** Бакалавр по направлению «Информационная безопасность», Московский политехнический университет (выпуск 2027).
+*   **Образование:** Бакалавриат по направлению «Информационная безопасность» (2023–2027).
 *   Сооснователь и куратор [Our Dynasty Art](https://ourdynasty.art) — художественная галерея и фамильное собрание пяти поколений художников династии.
 
 ---
