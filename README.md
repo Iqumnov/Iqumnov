@@ -3,7 +3,7 @@
   <img src="./stats.svg" width="100%" alt="Contributions in the last year"/>
 
   <p align="center">
-    <a href="https://iqumnov.com" title="Website"><img src="./icons/website.svg" width="36" height="36" alt="Website"/></a>&nbsp;<a href="https://orcid.org/0009-0001-7924-1522" title="ORCID"><img src="./icons/orcid.svg" width="36" height="36" alt="ORCID"/></a>&nbsp;<a href="https://t.me/iqumnov" title="Telegram"><img src="./icons/telegram.svg" width="36" height="36" alt="Telegram"/></a>&nbsp;<a href="https://discord.com/users/1515738859910987959" title="Discord"><img src="./icons/discord.svg" width="36" height="36" alt="Discord"/></a>&nbsp;<a href="https://www.linkedin.com/in/iqumnov" title="LinkedIn"><img src="./icons/linkedin.svg" width="36" height="36" alt="LinkedIn"/></a>&nbsp;<a href="https://www.youtube.com/@Iqumnov" title="YouTube"><img src="./icons/youtube.svg" width="36" height="36" alt="YouTube"/></a>&nbsp;<a href="https://www.instagram.com/iqumnov" title="Instagram"><img src="./icons/instagram.svg" width="36" height="36" alt="Instagram"/></a>
+    <a href="https://iqumnov.com" title="Website"><img src="./icons/website.svg" width="36" height="36" alt="Website"/></a>&nbsp;<a href="https://t.me/iqumnov" title="Telegram"><img src="./icons/telegram.svg" width="36" height="36" alt="Telegram"/></a>&nbsp;<a href="https://discord.com/users/1515738859910987959" title="Discord"><img src="./icons/discord.svg" width="36" height="36" alt="Discord"/></a>&nbsp;<a href="https://www.linkedin.com/in/iqumnov" title="LinkedIn"><img src="./icons/linkedin.svg" width="36" height="36" alt="LinkedIn"/></a>&nbsp;<a href="https://www.youtube.com/@Iqumnov" title="YouTube"><img src="./icons/youtube.svg" width="36" height="36" alt="YouTube"/></a>&nbsp;<a href="https://www.instagram.com/iqumnov" title="Instagram"><img src="./icons/instagram.svg" width="36" height="36" alt="Instagram"/></a>
   </p>
 
   <a href="mailto:matvei@iqumnov.com">matvei@iqumnov.com</a>
@@ -16,10 +16,11 @@
 ⌍ Overview ⌎
 </p>
 
-**Quantum Security, Cryptographic Engineering, and Low-Level Systems Defense.** Developing static verification tooling, kernel-level telemetry, and post-quantum cryptographic (PQC) architectures.
+**Data, Backend & Applied AI Engineering.** Building order-to-cash ETL warehouses (PostgreSQL / ClickHouse), Python/FastAPI backend services, governed SQL/RAG gateways with MCP tool calling, and automated financial reporting.
 
-*   **Education:** B.S. in Information Security (2023–2027).
-*   Co-founder & curator at [Our Dynasty Art](https://ourdynasty.art) — gallery & collection spanning five generations of family artists.
+*   **Experience:** 2+ years commercial experience at **MADI grupp** (Oct 2024 – Nov 2026) — progressed from Junior Developer & Data Analyst to Software / Data Automation Engineer (SQL marts, Python automation, ERP/CRM integrations).
+*   **Education:** B.S. in Information Security (2023–2027), Moscow Polytechnic University — algorithms, relational/analytical DBs, Linux, distributed systems, applied ML.
+*   Co-founder & curator at **Our Dynasty Art** — family art archive & collection spanning five generations.
 
 ---
 
@@ -27,27 +28,24 @@
 ⌍ Core Initiatives ⌎
 </p>
 
-*   **[PQCanary](https://github.com/Iqumnov/PQCanary)** &nbsp;·&nbsp; [Visit ↗](https://pqcanary.iqumnov.com)
-    *   **Enterprise Post-Quantum Cryptographic (PQC) Discovery, Verification & Automated Remediation Platform.**
-    *   Identifies classical cryptographic algorithms vulnerable to quantum cryptanalysis (RSA, ECC, Diffie-Hellman) and generates compliance-ready Cryptographic Bills of Materials (CBOM) aligned with NIST standards (FIPS 203 ML-KEM, FIPS 204 ML-DSA, FIPS 205 SLH-DSA).
-    *   Leverages the **Z3 SMT Solver** to formally prove inductive range bounds and constant-time execution across lattice polynomial reduction loops, statically eliminating secret-dependent timing side-channel leaks (KyberSlash).
-    *   Features an automated AST-level code modernization engine alongside a zero-install, client-side WebAssembly analyzer running pure Rust, registered with persistent Zenodo DOI [10.5281/zenodo.24527917](https://doi.org/10.5281/zenodo.24527917).
-    *   *Stack:* Rust, Solid.js, WebAssembly, Z3 SMT Solver, liboqs, Qiskit.
+*   **[Commercial DWH](https://github.com/Iqumnov/Commercial-DWH)** &nbsp;·&nbsp; [Visit ↗](https://commercial-dwh.iqumnov.com)
+    *   **Order-to-Cash ETL Pipeline, Entity Resolution (MDM) & Plan-vs-Actual Reporting Warehouse.**
+    *   Consolidates multi-source CSV/JSON/webhook feeds by TAX ID (`inn_tax_id`) into golden customer records (`18 -> 8` deduplication audit), maintains **SCD Type 2** effective-dated SKU unit costs, and synchronizes daily **CBR XML FX rates** (`dim_fx_rates`).
+    *   Executes 6 automated SQL reconciliation checks (`< 0.01 RUB` drift), exports 5-tab formula-driven **Excel** workbooks (`openpyxl`: `Executive_KPI`, `Finance_Plan_Fact`, `Commercial_OTIF`, `SKU_Pareto_ABC`, `DQ_Audit`), quarantines malformed rows, and supports idempotent webhook **DLQ replay**.
+    *   Runs locally via SQLite/CLI, scales to **PostgreSQL 16 + ClickHouse (`ReplacingMergeTree` + `uniqExactState` MV) + Metabase + Prometheus/Grafana** in Docker, and includes a RU/EN Cloudflare Workers/Pages console.
+    *   *Stack:* Python, SQL, PostgreSQL, ClickHouse, FastAPI, httpx, openpyxl, Pandas, Metabase, Prometheus, Docker.
 
-*   **[QIR Reversing](https://github.com/Iqumnov/Qir-Reversing)** &nbsp;·&nbsp; [Visit ↗](https://qir-reversing.iqumnov.com)
-    *   **LLVM Quantum Intermediate Representation (QIR) Reverse Engineering, Topological Deobfuscation & Formal Verification Suite.**
-    *   Memory-safe Rust disassembler parsing textual LLVM IR (`.ll`) and binary bitcode (`.bc`) with `#![deny(unsafe_code)]` at the `qir-core` crate root.
-    *   Applies quantum commutation algebra to eliminate self-inverse involutory gate pairs ($H^2 = I, X^2 = I, CX^2 = I$), consolidate continuous Lie group rotations ($R_z(\alpha) \cdot R_z(\beta)$), and prune dead unmeasured qubit telemetry.
-    *   Mathematically verifies circuit equivalence via full dense matrix simulation in $2^N$-dimensional Hilbert space with exact Quantum Process Fidelity ($F = 1.00000000$), backed by machine-checked **Lean 4** unitary invariance proofs.
-    *   Distributes standalone CLI binaries (`qir-rev`), an AI Agent Model Context Protocol server (`qir-rev-mcp`), a native C-ABI Rizin plugin (`librz_qir.so`), and a Cutter Qt/PySide GUI dock, registered with persistent Zenodo DOI [10.5281/zenodo.24528097](https://doi.org/10.5281/zenodo.24528097).
-    *   *Stack:* Rust, LLVM QIR, Lean 4, WebAssembly, Rizin C-ABI, Cutter (PySide), OpenQASM 3.0, MCP JSON-RPC 2.0.
+*   **[QueryGate](https://github.com/Iqumnov/QueryGate)** &nbsp;·&nbsp; [Visit ↗](https://querygate.iqumnov.com)
+    *   **Governed SQL Sandbox, Hybrid RAG & MCP Gateway for Analytics Marts and Corporate SOPs.**
+    *   Sits directly downstream of [Commercial DWH](https://github.com/Iqumnov/Commercial-DWH) (`querygate sync-dwh`): combines hybrid retrieval (**BM25 + TF-IDF / `pgvector` embeddings** fused with Reciprocal Rank Fusion) and read-only SQL execution guarded by static CTE/relation allowlists, `LIMIT <= 100` clamping, and `sqlite3.set_authorizer`.
+    *   Enforces 3-tier **RBAC** (`viewer`, `analyst`, `ops_admin`), regex **PII redaction** (phones, emails, TAX IDs, PANs) prior to cache/logs/LLM, prompt-injection blocking (RU/EN), and Redis/KV per-role rate limiting.
+    *   Exposes a 6-tool **MCP JSON-RPC 2.0** server, supports local **Ollama**, OpenAI-compatible APIs, or Cloudflare Workers AI (`@cf/meta/llama-3.1-8b-instruct`), and gates releases on a **20-case golden evaluation suite** (`100%` pass rate).
+    *   *Stack:* Python, FastAPI, Pydantic, httpx, Redis, PostgreSQL (`pgvector`), MCP (JSON-RPC 2.0), TypeScript, Docker, pytest.
 
-*   **[TurtleShell](https://github.com/Iqumnov/TurtleShell)** &nbsp;·&nbsp; [Visit ↗](https://turtleshell.iqumnov.com)
-    *   **Multi-Tenant Process Isolation, Side-Channel Defense & Hardware Benchmarking Platform for Quantum Clouds.**
-    *   Protects co-located multi-tenant workloads across Superconducting (IBM Heron/Eagle), Trapped-Ion, and Neutral-Atom lattices via a 4-contour defense architecture: graph-spectral QPU partitioning (Contour 1), static SHA-256 bytecode & anomaly auditing (Contour 2), temporal laser-cooling buffers with QuTiP Lindblad master equation verification (Contour 3), and telemetric differential SPC anomaly monitoring (Contour 4).
-    *   Ships with the **QIB (Quantum Isolation Benchmark)** suite evaluating cross-tenant crosstalk, Rowhammer-style coherent gate hammering, and motional state residual excitation across cloud providers.
-    *   Features an offline, zero-backend browser simulation engine on Cloudflare Pages alongside a high-throughput Python FastAPI/QuTiP backend, registered with persistent Zenodo DOI [10.5281/zenodo.24528037](https://doi.org/10.5281/zenodo.24528037).
-    *   *Stack:* Python, FastAPI, QuTiP, Qiskit, TypeScript, React, Vite, NetworkX, Scikit-learn.
+*   **[Artwork Cropper & Lightroom Suite](https://github.com/Iqumnov/artwork-cropper)**
+    *   **Client-Side Perspective Scanner & 8-Channel Color Grading Web App.**
+    *   Implements OpenCV.js contour detection and pure Canvas `3x3` homography perspective warping with a 3x mobile zoom loupe, live RGB/Luma histograms, tone curves, HSL color mixer, 30-step undo/redo history, and local preset persistence.
+    *   *Stack:* TypeScript, React 18, Vite, Tailwind CSS, HTML5 Canvas, WebGL, OpenCV.js.
 
 ---
 
@@ -56,12 +54,11 @@
 </p>
 
 ```text
-┌── Languages ───────────► Rust • Python • C/C++ • Java • C# • SQL (Postgres) • OpenQASM
-├── Security & Backend ──► Spring Boot • Spring Security • Quarkus • Bouncy Castle (JCA/PQC) • Keycloak • gRPC
-├── Quantum & Formal ────► Qiskit • PennyLane • ETSI GS QKD 014 • Lean 4 • Z3 SMT
-├── Crypto & Compliance ─► liboqs • NIST PQC (FIPS 203/204/205) • PKI / X.509 • PKCS#11 • eBPF • OpenTelemetry • DORA / NIS2
-├── Infra & Cloud ───────► Linux (RHEL/Debian) • Git • Docker • Kubernetes • AWS
-└── Spoken Languages ────► English (Advanced) • French (Learning) • Russian (Native)
+┌── Languages ───────────► Python • SQL (PostgreSQL, ClickHouse) • TypeScript • Bash • C/C++ • Rust • Go
+├── Data & Backend ──────► FastAPI • REST API • ETL / ELT & MDM • SCD Type 2 • openpyxl • Metabase • MCP (JSON-RPC 2.0)
+├── Applied AI & ML ─────► Hybrid RAG (BM25 + Vector RRF) • LLM Multi-Agent Evals • Scikit-learn • Pandas • NumPy • Neo4j
+├── Infra & Cloud ───────► Linux (RHEL/Debian) • Docker / Compose • Git • GitHub Actions • pytest • Redis • Prometheus & Grafana
+└── Spoken Languages ────► English — C2 (Proficient / Advanced, EF SET 83/100) • Russian (Native) • French (A1/A2)
 ```
 
 ---
@@ -70,12 +67,9 @@
 ⌍ Validation & Milestones ⌎
 </p>
 
-*   **[eLearnSecurity Certified Web Penetration Tester (eWPT v1.0)](./Certifications/eWPT_v1.0_Matvei_Igumnov.pdf)** | ID: 8017284
-*   **[IBM Qiskit Quantum Excellence Awards](./Certifications/IBM_Quantum_Excellence_2026.pdf)** | 2026, 2021, 2020 (Qiskit Global Summer School)
-*   **[Lomonosov MSU Case-Championship Winner](./Certifications/MSU_Winner_Matvei_Igumnov_Team_1.pdf)** | Medical Analytical Platform (Healthy Technologies)
-*   **[Womanium Global Quantum Computing Program](./Certifications/Womanium_Quantum_2022_Matvei_Igumnov.pdf)** | Hardware Certificate (MIT, IBM, Princeton Partnership)
-*   **[QHack Coding Challenges Certificate](./Certifications/QHack_Coding_Challenge_Matvei_Igumnov.pdf)** | PennyLane / Xanadu
-*   **[QWorld QSilver Diploma](./Certifications/QSilver2021_Matvei_Igumnov.pdf)** | Complex Numbers & Shor’s Algorithm | No: QSilver2-50
+*   **[EF SET English Certificate — 83/100 (C2 Proficient / Advanced)](./Certifications/EF_SET_Certificate.pdf)** | [Verify (`cert.efset.org/q37Fn3`)](https://cert.efset.org/q37Fn3)
+*   **[Neo4j Certified Professional](./Certifications/Neo4j_Certified_Professional_Certificate%20_GraphAcademy.pdf)** | Neo4j GraphAcademy · ID: `02e29261-cabf-480c-9994-fd6c424819c0`
+*   **[Lomonosov MSU Case-Championship Winner](./Certifications/MSU_Winner_Matvei_Igumnov_Team_1.pdf)** | Medical Analytical Platform Track (Healthy Technologies)
 
 ---
 
@@ -87,10 +81,11 @@
 ⌍ Описание ⌎
 </p>
 
-**Квантовая безопасность, криптографическая инженерия и низкоуровневая защита систем.** Разработка инструментов статической верификации, телеметрии уровня ядра и архитектур постквантовой криптографии (PQC).
+**Инженерия данных, бэкенд-разработка и прикладной ИИ.** Проектирую аналитические хранилища (SQL, PostgreSQL / ClickHouse, ETL/MDM), серверные сервисы на Python/FastAPI, защищённые RAG/MCP-шлюзы к данным и автоматизацию управленческой отчётности.
 
-*   **Образование:** Бакалавриат по направлению «Информационная безопасность» (2023–2027).
-*   Сооснователь и куратор [Our Dynasty Art](https://ourdynasty.art) — художественная галерея и фамильное собрание пяти поколений художников династии.
+*   **Коммерческий опыт (2+ года, окт. 2024 – нояб. 2026):** **MADI grupp** — рост от младшего разработчика и аналитика данных до инженера-программиста и автоматизации отчётности (витрины SQL, скрипты и сервисы на Python, интеграции ERP/CRM).
+*   **Образование:** Московский политехнический университет, бакалавриат 10.03.01 «Информационная безопасность» (2023–2027) — алгоритмы, реляционные/аналитические БД, Linux, распределённые системы, прикладное ML.
+*   Сооснователь и куратор **Our Dynasty Art** — семейный художественный архив и коллекция пяти поколений художников.
 
 ---
 
@@ -98,27 +93,24 @@
 ⌍ Ключевые проекты ⌎
 </p>
 
-*   **[PQCanary](https://github.com/Iqumnov/PQCanary)** &nbsp;·&nbsp; [Сайт ↗](https://pqcanary.iqumnov.com)
-    *   **Корпоративная платформа аудита, формальной верификации и автоматизированной миграции на постквантовую криптографию (PQC).**
-    *   Выявляет классические криптографические алгоритмы, уязвимые для квантового криптоанализа (RSA, ECC, Diffie-Hellman), и генерирует спецификации Cryptographic Bill of Materials (CBOM) в соответствии со стандартами NIST (FIPS 203 ML-KEM, FIPS 204 ML-DSA, FIPS 205 SLH-DSA).
-    *   Использует **Z3 SMT Solver** для формального доказательства индуктивных границ диапазонов и постоянного времени выполнения циклов полиномиальной редукции в решетках, статически устраняя утечки по побочным каналам времени (атаки KyberSlash).
-    *   Оснащен движком семантической модернизации кода на уровне AST и полностью клиентским WebAssembly-анализатором на чистом Rust без передачи данных по сети (Zenodo DOI [10.5281/zenodo.24527917](https://doi.org/10.5281/zenodo.24527917)).
-    *   *Стек:* Rust, Solid.js, WebAssembly, Z3 SMT Solver, liboqs, Qiskit.
+*   **[Commercial DWH](https://github.com/Iqumnov/Commercial-DWH)** &nbsp;·&nbsp; [Демо ↗](https://commercial-dwh.iqumnov.com)
+    *   **Сквозной order-to-cash ETL-конвейер, MDM по ИНН и план-факт отчётность.**
+    *   Объединяет разрозненные CSV/JSON/вебхук-выгрузки контрагентов строго по ИНН (`inn_tax_id`, дедупликация `18 -> 8` эталонных записей), ведёт историю себестоимости SKU по схеме **SCD Type 2** и загружает курсы валют из XML ЦБ РФ (`dim_fx_rates`).
+    *   Проводит 6 SQL-сверок целостности (`< 0.01 руб.` расхождения), выгружает 5-листовую книгу **Excel** с формулами (`openpyxl`: `Executive_KPI`, `Finance_Plan_Fact`, `Commercial_OTIF`, `SKU_Pareto_ABC`, `DQ_Audit`), отправляет битые строки в карантин и поддерживает идемпотентный **replay DLQ**.
+    *   Работает автономно в SQLite, в стеке `Docker Compose` (**PostgreSQL 16 + ClickHouse `ReplacingMergeTree` / `uniqExactState` MV + Metabase + Prometheus/Grafana**) и с двуязычной веб-консолью (RU/EN).
+    *   *Стек:* Python, SQL, PostgreSQL, ClickHouse, FastAPI, httpx, openpyxl, Pandas, Metabase, Prometheus, Docker.
 
-*   **[QIR Reversing](https://github.com/Iqumnov/Qir-Reversing)** &nbsp;·&nbsp; [Сайт ↗](https://qir-reversing.iqumnov.com)
-    *   **Комплекс обратной разработки, деобфускации и формальной верификации квантового промежуточного представления LLVM QIR.**
-    *   Безопасный по памяти дисассемблер на Rust для текстового LLVM IR (`.ll`) и бинарного биткода (`.bc`) с директивой `#![deny(unsafe_code)]` в корне крейта `qir-core`.
-    *   Применяет коммутационную алгебру квантовых вентилей для устранения самообратных инволютивных пар ($H^2 = I, X^2 = I, CX^2 = I$), объединения непрерывных вращений групп Ли ($R_z(\alpha) \cdot R_z(\beta)$) и отсечения неиспользуемых измерительных цепей.
-    *   Математически доказывает унитарную эквивалентность схем через плотное матричное моделирование в $2^N$-мерном гильбертовом пространстве с точным расчетом точности квантового процесса ($F = 1.00000000$), подтвержденным формальными доказательствами в **Lean 4**.
-    *   Включает автономный CLI (`qir-rev`), MCP-сервер протокола контекста моделей для ИИ-агентов (`qir-rev-mcp`), плагин C-ABI для фреймворка Rizin (`librz_qir.so`) и панель для Cutter Qt/PySide GUI (Zenodo DOI [10.5281/zenodo.24528097](https://doi.org/10.5281/zenodo.24528097)).
-    *   *Стек:* Rust, LLVM QIR, Lean 4, WebAssembly, Rizin C-ABI, Cutter (PySide), OpenQASM 3.0, MCP JSON-RPC 2.0.
+*   **[QueryGate](https://github.com/Iqumnov/QueryGate)** &nbsp;·&nbsp; [Демо ↗](https://querygate.iqumnov.com)
+    *   **Защищённый SQL-шлюз, гибридный RAG и MCP-сервер к аналитическим витринам и регламентам.**
+    *   Напрямую интегрируется с [Commercial DWH](https://github.com/Iqumnov/Commercial-DWH) (`querygate sync-dwh`): сочетает гибридный поиск (**BM25 + векторное ранжирование `TF-IDF / pgvector` RRF**) и безопасный read-only SQL через статический allowlist таблиц, `LIMIT <= 100` и драйверный `sqlite3.set_authorizer`.
+    *   Обеспечивает 3 роли **RBAC** (`viewer`, `analyst`, `ops_admin`), маскирование **PII** (телефоны, email, ИНН, карты) до кэша, логов и LLM, защиту от prompt injection (RU/EN) и rate-limit через Redis/KV.
+    *   Включает **MCP-сервер (JSON-RPC 2.0)** на 6 инструментов, подключение к локальной **Ollama** / внешним LLM или Workers AI и **20 автоматических golden-проверок** качества (`100%`).
+    *   *Стек:* Python, FastAPI, Pydantic, httpx, Redis, PostgreSQL (`pgvector`), MCP (JSON-RPC 2.0), TypeScript, Docker, pytest.
 
-*   **[TurtleShell](https://github.com/Iqumnov/TurtleShell)** &nbsp;·&nbsp; [Сайт ↗](https://turtleshell.iqumnov.com)
-    *   **Платформа многоарендной изоляции процессов, защиты от атак по побочным каналам и аппаратного бенчмаркинга для квантовых облаков.**
-    *   Обеспечивает взаимную изоляцию параллельных пользовательских задач на сверхпроводниковых процессорах (IBM Heron/Eagle), ионных ловушках и массивах нейтральных атомов через 4-контурную систему защиты: спектральное разбиение графа связности QPU (Контур 1), статический аудит SHA-256 и аномалий байткода компилятора (Контур 2), временные буферы лазерного охлаждения с верификацией уравнения Линдблада в QuTiP (Контур 3) и дифференциальный контроль телеметрии SPC (Контур 4).
-    *   Содержит пакет бенчмарков **QIB (Quantum Isolation Benchmark)** для аудита межпользовательских наводок (ZZ-crosstalk), циклического импульсного нагрева (Rowhammer) и паразитного заселения колебательных фононных мод.
-    *   Поддерживает работу как автономного браузерного симулятора на Cloudflare Pages с нулевым бэкендом, так и локального сервиса на FastAPI и QuTiP (Zenodo DOI [10.5281/zenodo.24528037](https://doi.org/10.5281/zenodo.24528037)).
-    *   *Стек:* Python, FastAPI, QuTiP, Qiskit, TypeScript, React, Vite, NetworkX, Scikit-learn.
+*   **[Artwork Cropper & Lightroom Suite](https://github.com/Iqumnov/artwork-cropper)**
+    *   **Клиентский сканер перспективы и 8-канальная цветокоррекция в браузере.**
+    *   Выполняет коррекцию перспективы по 4 точкам через OpenCV.js и матрицу гомографии `3x3`, живые RGB/Luma-гистограммы, тоновые кривые, HSL-микшер, историю из 30 шагов Undo/Redo и экспорт изображений без серверной обработки.
+    *   *Стек:* TypeScript, React 18, Vite, Tailwind CSS, HTML5 Canvas, WebGL, OpenCV.js.
 
 ---
 
@@ -127,12 +119,11 @@
 </p>
 
 ```text
-┌── Языки программирования ──► Rust • Python • C/C++ • Java • C# • SQL (Postgres) • OpenQASM
-├── Безопасность и бэкенд ──► Spring Boot • Spring Security • Quarkus • Bouncy Castle (JCA/PQC) • Keycloak • gRPC
-├── Квантовые вычисления ───► Qiskit • PennyLane • ETSI GS QKD 014 • Lean 4 • Z3 SMT
-├── Криптография и аудит ───► liboqs • NIST PQC (FIPS 203/204/205) • PKI / X.509 • PKCS#11 • eBPF • OpenTelemetry • DORA / NIS2
-├── Инфраструктура и облака ─► Linux (RHEL/Debian) • Git • Docker • Kubernetes • AWS
-└── Языки общения ──────────► Русский (родной) • Английский (продвинутый) • Французский (изучаю)
+┌── Языки ────────────────► Python • SQL (PostgreSQL, ClickHouse) • TypeScript • Bash • C/C++ • Rust • Go
+├── Данные и бэкенд ──────► FastAPI • REST API • ETL / ELT & MDM • SCD Type 2 • openpyxl • Metabase • MCP (JSON-RPC 2.0)
+├── Прикладной ИИ и ML ───► Hybrid RAG (BM25 + Vector RRF) • LLM Multi-Agent Evals • Scikit-learn • Pandas • NumPy • Neo4j
+├── Инфра и облака ───────► Linux (RHEL/Debian) • Docker / Compose • Git • GitHub Actions • pytest • Redis • Prometheus & Grafana
+└── Языки общения ────────► Русский (родной) • Английский — C2 (Proficient / Advanced, EF SET 83/100) • Французский (A1/A2)
 ```
 
 ---
@@ -141,9 +132,6 @@
 ⌍ Сертификаты и достижения ⌎
 </p>
 
-*   **[eLearnSecurity Certified Web Penetration Tester (eWPT v1.0)](./Certifications/eWPT_v1.0_Matvei_Igumnov.pdf)** | ID: 8017284
-*   **[IBM Qiskit Quantum Excellence Awards](./Certifications/IBM_Quantum_Excellence_2026.pdf)** | 2026, 2021, 2020 (Qiskit Global Summer School)
-*   **[Победитель кейс-чемпионата МГУ им. М.В. Ломоносова](./Certifications/MSU_Winner_Matvei_Igumnov_Team_1.pdf)** | Медицинская аналитическая платформа (Здоровые технологии)
-*   **[Womanium Global Quantum Computing Program](./Certifications/Womanium_Quantum_2022_Matvei_Igumnov.pdf)** | Сертификат по квантовому оборудованию (партнерство MIT, IBM, Princeton)
-*   **[QHack Coding Challenges Certificate](./Certifications/QHack_Coding_Challenge_Matvei_Igumnov.pdf)** | PennyLane / Xanadu
-*   **[QWorld QSilver Diploma](./Certifications/QSilver2021_Matvei_Igumnov.pdf)** | Комплексные числа и алгоритм Шора | №: QSilver2-50
+*   **[EF SET English Certificate — 83/100 (C2 Proficient / Advanced)](./Certifications/EF_SET_Certificate.pdf)** | [Проверка (`cert.efset.org/q37Fn3`)](https://cert.efset.org/q37Fn3)
+*   **[Neo4j Certified Professional](./Certifications/Neo4j_Certified_Professional_Certificate%20_GraphAcademy.pdf)** | Neo4j GraphAcademy · ID: `02e29261-cabf-480c-9994-fd6c424819c0`
+*   **[Победитель кейс-чемпионата МГУ им. М. В. Ломоносова](./Certifications/MSU_Winner_Matvei_Igumnov_Team_1.pdf)** | Трек медицинской аналитической платформы (Healthy Technologies)
