@@ -3,7 +3,7 @@
   <img src="./stats.svg" width="100%" alt="Contributions in the last year"/>
 
   <p align="center">
-    <a href="https://iqumnov.com" title="Website"><img src="./icons/website.svg" width="36" height="36" alt="Website"/></a>&nbsp;<a href="https://t.me/iqumnov" title="Telegram"><img src="./icons/telegram.svg" width="36" height="36" alt="Telegram"/></a>&nbsp;<a href="https://discord.com/users/1515738859910987959" title="Discord"><img src="./icons/discord.svg" width="36" height="36" alt="Discord"/></a>&nbsp;<a href="https://www.linkedin.com/in/iqumnov" title="LinkedIn"><img src="./icons/linkedin.svg" width="36" height="36" alt="LinkedIn"/></a>&nbsp;<a href="https://www.youtube.com/@Iqumnov" title="YouTube"><img src="./icons/youtube.svg" width="36" height="36" alt="YouTube"/></a>&nbsp;<a href="https://www.instagram.com/iqumnov" title="Instagram"><img src="./icons/instagram.svg" width="36" height="36" alt="Instagram"/></a>
+    <a href="https://iqumnov.com" title="Website"><img src="./icons/website.svg" width="36" height="36" alt="Website"/></a>&nbsp;<a href="https://t.me/iqumnov" title="Telegram"><img src="./icons/telegram.svg" width="36" height="36" alt="Telegram"/></a>
   </p>
 
   <a href="mailto:matvei@iqumnov.com">matvei@iqumnov.com</a>
